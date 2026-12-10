@@ -80,7 +80,8 @@
 
 ---
 
-## Phase 8: Docker Compose, End-to-End Verification & Documentation (In Progress)
-- Creating `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`, and `docker-compose.yml` (PostgreSQL 16 + Apache Kafka KRaft + Backend + Frontend).
-- Writing `README.md`, `ARCHITECTURE.md`, `API_DOCUMENTATION.md`, `DATABASE_DESIGN.md`.
-- Performing full backend test verification and live local API smoke check.
+## Phase 8: Docker Compose, End-to-End Verification & Documentation (Completed)
+- Created `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`, and `docker-compose.yml` (PostgreSQL 16, Apache Kafka 3.8 KRaft, Spring Boot Backend, Nginx Angular Frontend).
+- Generated `README.md`, `ARCHITECTURE.md`, `API_DOCUMENTATION.md`, and `DATABASE_DESIGN.md`.
+- Executed full `mvn clean test package` (`10/10` unit & integration tests passing with `@EmbeddedKafka` and H2 PostgreSQL mode; production JAR packaged cleanly).
+- Executed live HTTP smoke test against packaged JAR (`dev` profile): verified `HEALTH: UP`, Manager JWT login (`Priya Menon`), live dashboard summary (`totalClaims=7`, `outstanding=5`), and claims listing (`CLAIMS COUNT: 7`).
