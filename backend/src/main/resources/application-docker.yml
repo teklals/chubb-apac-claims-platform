@@ -1,0 +1,14 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:chubb_claims}
+    username: ${DB_USERNAME:chubb_user}
+    password: ${DB_PASSWORD:chubb_pass}
+    driver-class-name: org.postgresql.Driver
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+
+app:
+  kafka:
+    enabled: true
+  storage:
+    upload-dir: /app/uploads
