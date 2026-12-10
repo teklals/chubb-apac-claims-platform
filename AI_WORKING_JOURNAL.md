@@ -64,5 +64,13 @@
 
 ---
 
-## Phase 6: Dashboard APIs & Data Seeding (In Progress)
-- Implementing `DashboardService` & `DashboardController` (`GET /api/dashboard/summary`, `GET /api/dashboard/workload`, `GET /api/dashboard/liability`) plus realistic dev/docker `DataInitializer` seeder.
+## Phase 6: Dashboard APIs & Data Seeding (Completed)
+- Built `DashboardService` & `DashboardController` (`GET /api/dashboard/summary`, `GET /api/dashboard/workload`, `GET /api/dashboard/liability`) returning live database aggregations tailored to `CUSTOMER`, `CLAIMS_OFFICER`, and `MANAGER` roles.
+- Ensured multi-currency APAC liability exposure (`SG/SGD`, `HK/HKD`, `AU/AUD`, `JP/JPY`, `TH/THB`, `MY/MYR`) is itemized per market & currency rather than blindly summing across currencies without FX rates.
+- Added `DataInitializer` seeding 5 demo users and 7 realistic claims across all 6 APAC markets for `dev` and `docker` profiles (disabled in `test` profile).
+- Verified with `DashboardControllerIntegrationTest` and Mockito `DashboardServiceTest` (`10/10` total tests passing).
+
+---
+
+## Phase 7: Angular Frontend (In Progress)
+- Building single Angular + Angular Material + TypeScript application (`frontend/`) with lazy-loaded role-based routes, `authGuard`, `roleGuard`, JWT `authInterceptor`, Reactive Forms, and RxJS.
