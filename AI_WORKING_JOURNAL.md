@@ -31,5 +31,13 @@
 
 ---
 
-## Phase 2: Authentication and Authorization (In Progress)
-- Implementing BCrypt password hashing, JJWT token generation/validation, stateless `SecurityFilterChain` with `@EnableMethodSecurity`, and `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, and `GET /api/users/officers`.
+## Phase 2: Authentication and Authorization (Completed)
+- Implemented BCrypt password hashing (`BCryptPasswordEncoder`), JJWT 0.12.6 token signing/validation (`JwtService`), `JwtAuthenticationFilter`, and stateless `SecurityConfig` with explicit 401/403 JSON responses.
+- Created `AuthController` (`POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`) and `UserController` (`GET /api/users/me`, `GET /api/users/officers`).
+- Security decision: Public `/api/auth/register` always creates `CUSTOMER` accounts to prevent privilege escalation; staff (`CLAIMS_OFFICER`, `MANAGER`) accounts are seeded or provisioned internally.
+- Verified with `AuthControllerIntegrationTest` + `ClaimRepositorySchemaTest` (`2/2` passed).
+
+---
+
+## Phase 3: Claims CRUD and Lifecycle (In Progress)
+- Implementing `ClaimStateMachine`, `ClaimService`, `DocumentStorageService`, `ClaimController`, pagination/filtering/sorting (`JpaSpecificationExecutor`), and complete `ClaimHistory` audit logging.
