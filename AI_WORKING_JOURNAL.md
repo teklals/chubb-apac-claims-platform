@@ -72,5 +72,15 @@
 
 ---
 
-## Phase 7: Angular Frontend (In Progress)
-- Building single Angular + Angular Material + TypeScript application (`frontend/`) with lazy-loaded role-based routes, `authGuard`, `roleGuard`, JWT `authInterceptor`, Reactive Forms, and RxJS.
+## Phase 7: Angular Frontend (Completed)
+- Built Angular 19 + Angular Material SPA (`frontend/`) with lazy-loaded standalone feature routes for `LoginComponent`, `CustomerDashboardComponent`, `SubmitClaimComponent`, `ClaimTrackingComponent`, `OfficerDashboardComponent`, `ClaimReviewComponent`, and `ManagerDashboardComponent`.
+- Implemented functional `jwtInterceptor` (attaches JWT Bearer token and handles 401 expiry), `authGuard`, `roleGuard`, Reactive Forms, and RxJS notification polling.
+- Built reusable components: `NavbarComponent`, `StatusBadgeComponent`, `MetricCardComponent`, `ClaimTimelineComponent`, `DocumentUploadComponent` (with authenticated blob download).
+- Verified clean production bundle compilation (`npm run build` — 0 errors, lazy-loaded chunks generated).
+
+---
+
+## Phase 8: Docker Compose, End-to-End Verification & Documentation (In Progress)
+- Creating `backend/Dockerfile`, `frontend/Dockerfile`, `frontend/nginx.conf`, and `docker-compose.yml` (PostgreSQL 16 + Apache Kafka KRaft + Backend + Frontend).
+- Writing `README.md`, `ARCHITECTURE.md`, `API_DOCUMENTATION.md`, `DATABASE_DESIGN.md`.
+- Performing full backend test verification and live local API smoke check.
