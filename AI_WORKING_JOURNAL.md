@@ -55,5 +55,14 @@
 
 ---
 
-## Phase 5: Kafka Integration & Transactional Outbox (In Progress)
-- Implementing the 6 domain events (`ClaimSubmitted`, `ClaimAssigned`, `AdditionalInformationRequested`, `ClaimApproved`, `ClaimRejected`, `ClaimSettled`), `OutboxClaimLifecycleEventPublisher`, `OutboxRelayScheduler`, `ClaimEventConsumer` (with `eventId` deduplication), and `NotificationController`.
+## Phase 5: Kafka Integration & Transactional Outbox (Completed)
+- Implemented 6 sealed Java 21 domain events (`ClaimSubmitted`, `ClaimAssigned`, `AdditionalInformationRequested`, `ClaimApproved`, `ClaimRejected`, `ClaimSettled`) serialized polymorphically via Jackson on `chubb.claims.events`.
+- Implemented `OutboxPublisherService` + `OutboxClaimLifecycleEventPublisher` with atomic `outbox_events` persistence in the caller transaction, immediate `afterCommit()` relay, and scheduled fallback polling.
+- **Debugging & Override Note**: Caught a subtle Spring transaction bug where `TransactionSynchronization.afterCommit()` executed `outboxRepository.save()` without an active fresh transaction, leaving `outbox_events.status` as `PENDING` despite successful Kafka delivery. Fixed by wrapping outbox dispatch in `TransactionTemplate` with `PROPAGATION_REQUIRES_NEW`.
+- Implemented `ClaimEventConsumer` + `NotificationProcessingService` with `eventId` deduplication and DB unique constraint guard (`notifications.event_id`), plus `NotificationController` (`GET /api/notifications`, `GET /api/notifications/unread-count`, `PUT /api/notifications/{id}/read`).
+- Verified with `KafkaOutboxIntegrationTest` against `@EmbeddedKafka` (`7/7` total tests passing).
+
+---
+
+## Phase 6: Dashboard APIs & Data Seeding (In Progress)
+- Implementing `DashboardService` & `DashboardController` (`GET /api/dashboard/summary`, `GET /api/dashboard/workload`, `GET /api/dashboard/liability`) plus realistic dev/docker `DataInitializer` seeder.
