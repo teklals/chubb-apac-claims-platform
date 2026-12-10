@@ -47,5 +47,13 @@
 
 ---
 
-## Phase 4: Officer Assignment, Assessment, and Settlement (In Progress)
-- Implementing `ClaimAssignmentService`/`Controller` (`POST /api/claims/{id}/assign`), `ClaimAssessmentService`/`Controller` (`PUT /api/claims/{id}/review`, `POST /api/claims/{id}/request-information`, `PUT /api/claims/{id}/decision`), and `ClaimSettlementService`/`Controller` (`POST /api/claims/{id}/settlement`).
+## Phase 4: Officer Assignment, Assessment, and Settlement (Completed)
+- Built `ClaimAssignmentService`/`Controller` (`POST /api/claims/{id}/assign`) supporting officer self-pickup and manager-directed assignment/reassignment while deactivating prior assignments.
+- Built `ClaimAssessmentService`/`Controller` (`PUT /api/claims/{id}/review`, `POST /api/claims/{id}/request-information`, `PUT /api/claims/{id}/decision`) enforcing assigned-officer authorization, `BigDecimal` payout validation, and state transitions.
+- Built `ClaimSettlementService`/`Controller` (`POST /api/claims/{id}/settlement`) preventing duplicate settlements and enforcing `settlementAmount <= approvedAmount`.
+- Verified full end-to-end claim lifecycle (`SUBMITTED → ASSIGNED → UNDER_REVIEW → MORE_INFO_REQUIRED → UNDER_REVIEW → APPROVED → SETTLED`) via `ClaimWorkflowIntegrationTest` (`6/6` total tests passing).
+
+---
+
+## Phase 5: Kafka Integration & Transactional Outbox (In Progress)
+- Implementing the 6 domain events (`ClaimSubmitted`, `ClaimAssigned`, `AdditionalInformationRequested`, `ClaimApproved`, `ClaimRejected`, `ClaimSettled`), `OutboxClaimLifecycleEventPublisher`, `OutboxRelayScheduler`, `ClaimEventConsumer` (with `eventId` deduplication), and `NotificationController`.
