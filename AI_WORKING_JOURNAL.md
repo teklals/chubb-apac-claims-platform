@@ -39,5 +39,13 @@
 
 ---
 
-## Phase 3: Claims CRUD and Lifecycle (In Progress)
-- Implementing `ClaimStateMachine`, `ClaimService`, `DocumentStorageService`, `ClaimController`, pagination/filtering/sorting (`JpaSpecificationExecutor`), and complete `ClaimHistory` audit logging.
+## Phase 3: Claims CRUD and Lifecycle (Completed)
+- Built `ClaimStateMachine` enforcing valid transitions across `SUBMITTED → ASSIGNED → UNDER_REVIEW ↔ MORE_INFO_REQUIRED → APPROVED → SETTLED` and `REJECTED`.
+- Implemented `ClaimService`, `ClaimSpecification`, `ClaimHistoryService`, `DocumentStorageService` (with path-traversal guards & content-type whitelisting), and `ClaimController` (`POST /api/claims`, `GET /api/claims`, `GET /api/claims/my-claims`, `GET /api/claims/{id}`, `POST /api/claims/{id}/documents`, `GET /api/claims/{id}/documents/{docId}`, `POST /api/claims/{id}/respond`).
+- Enforced customer ownership checks so customers can only view/download their own claims and documents.
+- Verified with `ClaimStateMachineTest` and `ClaimControllerIntegrationTest` (`5/5` total tests passing).
+
+---
+
+## Phase 4: Officer Assignment, Assessment, and Settlement (In Progress)
+- Implementing `ClaimAssignmentService`/`Controller` (`POST /api/claims/{id}/assign`), `ClaimAssessmentService`/`Controller` (`PUT /api/claims/{id}/review`, `POST /api/claims/{id}/request-information`, `PUT /api/claims/{id}/decision`), and `ClaimSettlementService`/`Controller` (`POST /api/claims/{id}/settlement`).
